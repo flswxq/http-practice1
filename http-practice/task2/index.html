@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практика HTTP - Варвара К №1</title>
+    <!-- Подключаем Tailwind CSS через CDN для красивых стилей "из коробки" -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+    <div class="container mx-auto p-6 max-w-4xl">
+        <h1 class="text-3xl font-bold mb-2 text-center">Практическая работа: Клиент-серверное взаимодействие</h1>
+        <p class="text-center mb-6 text-gray-600 dark:text-gray-400">Студент: Кокорина Варвара </p> <!-- Не забудьте написать свои ФИО! -->
+
+        <!-- Блок с кнопками для отправки запросов -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+            <!-- При нажатии на кнопку вызывается функция getAllPosts() из файла script.js -->
+            <button onclick="getAllPosts()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition duration-300">Все посты (GET)</button>
+            <button onclick="getPost5()" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition duration-300">Пост №5 (GET)</button>
+            <button onclick="getCommentsForPost3()" class="bg-teal-500 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded transition duration-300">Комменты к посту 3 (GET)</button>
+            <button onclick="createPost()" class="bg-purple-500 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition duration-300">Создать пост (POST)</button>
+        </div>
+
+        <!-- Этот div служит контейнером для вывода результата от сервера -->
+        <div id="result" class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+            <!-- Изначально здесь просто заглушка. Скрипт будет менять содержимое этого блока. -->
+            <p class="text-center text-gray-500">Нажмите на кнопку, чтобы загрузить данные...</p>
+        </div>
+    </div>
+
+    <!-- Подключаем файл со скриптами. Атрибут defer говорит браузеру, что скрипт нужно выполнить после загрузки всей страницы -->
+    <script defer src="script.js"></script>
+</body>
+</html> 
